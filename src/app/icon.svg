@@ -1,5 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Simulateur Facture ONEE">
-  <rect width="64" height="64" rx="14" fill="#0f172a" />
-  <path d="M34 8 20 36h10l-4 20 18-30H33l1-18Z" fill="#fbbf24" />
-  <path d="M44 34c0 0 8 9.6 8 14.5C52 53.4 48.4 57 44 57s-8-3.6-8-8.5C36 43.6 44 34 44 34Z" fill="#38bdf8" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Simulateur de facture ONEE : eau et électricité au Maroc">
+  <title>Simulateur facture ONEE</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f2a3c" />
+      <stop offset="1" stop-color="#0b1220" />
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7dd3fc" />
+      <stop offset="1" stop-color="#0369a1" />
+    </linearGradient>
+    <linearGradient id="power" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#fef3c7" />
+      <stop offset="0.5" stop-color="#fbbf24" />
+      <stop offset="1" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect x="6" y="6" width="500" height="500" rx="107" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="8" />
+
+  <!-- Water droplet -->
+  <path d="M256 84C256 84 394 236 394 320A138 138 0 0 1 118 320C118 236 256 84 256 84Z" fill="url(#water)" />
+
+  <!-- Electricity bolt -->
+  <path d="M295 176 192 322h64l-22 90 114-142h-66l13-94Z" fill="url(#power)" stroke="#0b1220" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" />
 </svg>
