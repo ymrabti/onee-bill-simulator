@@ -33,7 +33,7 @@ const [invoiceNumber, setInvoiceNumber] = useState<string>('FAC-2026-000000');
   return (
     <div className="print-only font-sans text-black text-xs leading-normal bg-white p-2">
       <img
-        src="/demo-watermark.png"
+        src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/demo-watermark.png`}
         alt=""
         aria-hidden="true"
         className="print-watermark"
