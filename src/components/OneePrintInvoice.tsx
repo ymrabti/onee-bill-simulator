@@ -32,6 +32,12 @@ const [invoiceNumber, setInvoiceNumber] = useState<string>('FAC-2026-000000');
   }, []);
   return (
     <div className="print-only font-sans text-black text-xs leading-normal bg-white p-2">
+      <img
+        src="/demo-watermark.png"
+        alt=""
+        aria-hidden="true"
+        className="print-watermark"
+      />
       {/* Official Bilingual Header */}
       <div className="border-2 border-black p-3 mb-3 flex justify-between items-center">
         <div className="w-1/3">
