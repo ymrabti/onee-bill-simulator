@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Simulateur Facture ONEE">
+  <rect width="64" height="64" rx="14" fill="#0f172a" />
+  <path d="M34 8 20 36h10l-4 20 18-30H33l1-18Z" fill="#fbbf24" />
+  <path d="M44 34c0 0 8 9.6 8 14.5C52 53.4 48.4 57 44 57s-8-3.6-8-8.5C36 43.6 44 34 44 34Z" fill="#38bdf8" />
+</svg>

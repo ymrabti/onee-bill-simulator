@@ -25,28 +25,46 @@ export interface BillCalculation {
   totalTTC: number;
 }
 
-const ELECTRICITY_PROGRESSIVE = [
+export interface TierRate {
+  tranche: number;
+  label: string;
+  range: string;
+  min?: number;
+  max: number;
+  price: number;
+  assainissement?: number;
+}
+
+export const ELECTRICITY_PROGRESSIVE = [
   { tranche: 1, label: "Tranche 1", range: "0 - 100 kWh", min: 0, max: 100, price: 0.9010 },
   { tranche: 2, label: "Tranche 2", range: "101 - 150 kWh", min: 100, max: 150, price: 1.0732 },
 ];
 
-const ELECTRICITY_SELECTIVE = [
+export const ELECTRICITY_SELECTIVE = [
   { tranche: 3, label: "Tranche 3", range: "151 - 210 kWh", max: 210, price: 1.0732 },
   { tranche: 4, label: "Tranche 4", range: "211 - 310 kWh", max: 310, price: 1.1676 },
   { tranche: 5, label: "Tranche 5", range: "311 - 510 kWh", max: 510, price: 1.3817 },
   { tranche: 6, label: "Tranche 6", range: "> 510 kWh", max: Infinity, price: 1.5958 },
 ];
 
-const WATER_PROGRESSIVE = [
+export const WATER_PROGRESSIVE = [
   { tranche: 1, label: "Tranche 1 (Sociale)", range: "0 - 6 m³", min: 0, max: 6, price: 2.37, assainissement: 0.80 },
   { tranche: 2, label: "Tranche 2", range: "7 - 12 m³", min: 6, max: 12, price: 7.39, assainissement: 1.85 },
 ];
 
-const WATER_SELECTIVE = [
+export const WATER_SELECTIVE = [
   { tranche: 3, label: "Tranche 3", range: "13 - 20 m³", max: 20, price: 7.39, assainissement: 2.40 },
   { tranche: 4, label: "Tranche 4", range: "21 - 35 m³", max: 35, price: 10.98, assainissement: 3.60 },
   { tranche: 5, label: "Tranche 5", range: "> 35 m³", max: Infinity, price: 11.03, assainissement: 4.50 },
 ];
+
+/** Full published rate cards, reused by the calculator and the SEO content tables. */
+export const ELECTRICITY_TIER_RATES: TierRate[] = [
+  ...ELECTRICITY_PROGRESSIVE,
+  ...ELECTRICITY_SELECTIVE,
+];
+
+export const WATER_TIER_RATES: TierRate[] = [...WATER_PROGRESSIVE, ...WATER_SELECTIVE];
 
 export function calculateElectricityBill(kwh: number): BillCalculation {
   const consumption = Math.max(0, Math.floor(kwh));
